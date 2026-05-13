@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #080808;
+  --surface: #0f0f0f;
+  --border: #1a1a1a;
+  --accent: #ff3556;
+  --accent-dim: rgba(255, 53, 86, 0.1);
+  --text-primary: #f0f0f0;
+  --text-secondary: #7a7a7a;
+  --text-muted: #3a3a3a;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@theme inline {
+  --color-accent: #ff3556;
+  --color-bg: #080808;
+  --color-surface: #0f0f0f;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body { cursor: auto; }
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  cursor: none;
+  font-family: var(--font-body);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  button, input, textarea { cursor: auto; }
+}
+
+/* ─── Custom cursor ─── */
+.custom-cursor { pointer-events: none; position: fixed; z-index: 9999; top: 0; left: 0; }
+@media (hover: none) and (pointer: coarse) { .custom-cursor { display: none !important; } }
+
+/* ─── Scroll progress ─── */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  z-index: 1000;
+}
+
+/* ─── Navbar ─── */
+.nav-blur {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(8, 8, 8, 0.88);
+  border-bottom: 1px solid var(--border);
+}
+.mobile-menu-overlay {
+  background: rgba(8, 8, 8, 0.97);
+  backdrop-filter: blur(20px);
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.8rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 4px;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.02em;
+}
+.btn-primary:hover {
+  opacity: 0.88;
+  box-shadow: 0 0 24px rgba(255, 53, 86, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.8rem;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  letter-spacing: 0.02em;
+}
+.btn-outline:hover {
+  border-color: rgba(255, 53, 86, 0.6);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ─── Tags / Chips ─── */
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  border-radius: 3px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid rgba(255, 53, 86, 0.18);
+  letter-spacing: 0.03em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid rgba(255, 53, 86, 0.3);
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ─── Skills ─── */
+.skill-card-tilt {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+.skill-card-tilt:hover {
+  transform: perspective(900px) rotateX(-3deg) rotateY(4deg) scale(1.02);
+  box-shadow: 0 8px 40px rgba(255, 53, 86, 0.18);
+}
+
+/* ─── Projects ─── */
+.project-card {
+  border: 1px solid var(--border);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.project-card:hover {
+  border-color: rgba(255, 53, 86, 0.25);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Timeline ─── */
+.timeline-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent) 0%, rgba(255,53,86,0.1) 100%);
+}
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 10px rgba(255, 53, 86, 0.6);
+}
+
+/* ─── Status dot ─── */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: pulse-green 2.2s infinite;
+  flex-shrink: 0;
+}
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.4); }
+  50% { box-shadow: 0 0 0 5px rgba(74,222,128,0); }
+}
+
+/* ─── Contact ─── */
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.75rem;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.contact-card:hover {
+  border-color: rgba(255, 53, 86, 0.35);
+  box-shadow: 0 8px 40px rgba(255, 53, 86, 0.08);
+  transform: translateY(-4px);
+}
+
+/* ─── Accent line ─── */
+.accent-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.3;
+}
+
+/* ─── Hero photo ─── */
+@media (max-width: 768px) {
+  .hero-photo-wrap { display: none; }
+}
+
+/* ─── Modal ─── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.94);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+}
+
+/* ─── Misc ─── */
+input, textarea { cursor: none; }
+@media (hover: none) and (pointer: coarse) { input, textarea { cursor: text; } }
+
+/* ─── Section divider background alternation ─── */
+section { isolation: isolate; }
